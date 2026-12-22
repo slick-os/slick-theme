@@ -108,11 +108,27 @@ pub fn apply_css(provider: &CssProvider, app_css: &str) -> String {
     name
 }
 
+pub fn apply_css_variants(provider: &CssProvider, dark_css: &str, light_css: &str) -> String {
+    let name = read_theme_name();
+    let app_css = if is_light(&name) { light_css } else { dark_css };
+    apply_css(provider, app_css)
+}
+
 /// Installs the active SlickOS theme + `app_css` onto the default display and
 /// automatically live-reloads when `~/.config/slickos/theme` or the theme CSS changes.
 pub fn install_and_watch(app_css: &'static str) -> Rc<RefCell<String>> {
+    install_and_watch_with(app_css, app_css, |_| {})
+}
+
+/// Same as `install_and_watch`, but supports separate dark/light app CSS fallbacks
+/// and invokes `on_change(&theme_name)` whenever the active theme changes.
+pub fn install_and_watch_with<F: Fn(&str) + 'static>(
+    dark_css: &'static str,
+    light_css: &'static str,
+    on_change: F,
+) -> Rc<RefCell<String>> {
     let provider = CssProvider::new();
-    let initial = apply_css(&provider, app_css);
+    let initial = apply_css_variants(&provider, dark_css, light_css);
     if let Some(display) = gdk::Display::default() {
         gtk4::style_context_add_provider_for_display(
             &display,
@@ -130,7 +146,8 @@ pub fn install_and_watch(app_css: &'static str) -> Rc<RefCell<String>> {
         let sig = theme_signature(&name);
         if *last_sig.borrow() != sig {
             *last_sig.borrow_mut() = sig;
-            let applied = apply_css(&provider, app_css);
+            let applied = apply_css_variants(&provider, dark_css, light_css);
+            on_change(&applied);
             *cur_c.borrow_mut() = applied;
         }
         glib::ControlFlow::Continue
