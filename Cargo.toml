@@ -1,0 +1,8 @@
+[package]
+name = "slick-theme"
+version = "0.1.0"
+edition = "2021"
+description = "Shared GTK4 theme engine and tokens for SlickOS"
+
+[dependencies]
+gtk4 = { version = "0.9", features = ["v4_14"] }

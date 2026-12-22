@@ -1,0 +1,69 @@
+/* SlickOS Light Glass Theme */
+@define-color slick_bg rgba(242, 244, 248, 0.94);
+@define-color slick_glass rgba(242, 244, 248, 0.86);
+@define-color slick_surface rgba(255, 255, 255, 0.72);
+@define-color slick_surface_hover rgba(255, 255, 255, 0.96);
+@define-color slick_surface_active rgba(15, 23, 42, 0.10);
+@define-color slick_border rgba(15, 23, 42, 0.12);
+@define-color slick_border_strong rgba(15, 23, 42, 0.24);
+@define-color slick_highlight rgba(255, 255, 255, 0.94);
+@define-color slick_fg #0f172a;
+@define-color slick_muted #475569;
+@define-color slick_accent #0a84ff;
+@define-color slick_accent_bg rgba(10, 132, 255, 0.16);
+@define-color slick_accent_border rgba(10, 132, 255, 0.45);
+@define-color slick_danger #dc2626;
+@define-color slick_danger_bg rgba(239, 68, 68, 0.12);
+@define-color slick_danger_border rgba(239, 68, 68, 0.35);
+
+.slick-glass {
+    background-color: @slick_glass;
+    border: 1px solid @slick_highlight;
+    border-radius: 22px;
+    color: @slick_fg;
+    font-family: "DejaVu Sans", sans-serif;
+    box-shadow: inset 0 1px 0 @slick_highlight;
+}
+
+.slick-pill {
+    background-color: @slick_glass;
+    border: 1px solid @slick_highlight;
+    border-radius: 999px;
+    color: @slick_fg;
+    font-family: "DejaVu Sans", sans-serif;
+    box-shadow: inset 0 1px 0 @slick_highlight;
+}
+
+.slick-btn {
+    background-color: @slick_surface;
+    background-image: none;
+    box-shadow: inset 0 1px 0 @slick_highlight;
+    border: 1px solid @slick_border;
+    border-radius: 999px;
+    color: @slick_fg;
+    font-family: "DejaVu Sans", sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.slick-btn:hover {
+    background-color: @slick_surface_hover;
+    border-color: @slick_border_strong;
+}
+
+.slick-btn.active {
+    background-color: @slick_surface_active;
+    border-color: @slick_border_strong;
+}
+
+.slick-danger-btn {
+    background-color: @slick_danger_bg;
+    background-image: none;
+    box-shadow: none;
+    border: 1px solid @slick_danger_border;
+    border-radius: 999px;
+    color: @slick_danger;
+    font-family: "DejaVu Sans", sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+}
