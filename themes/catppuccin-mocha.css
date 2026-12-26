@@ -6,7 +6,9 @@
 @define-color slick_surface_active rgba(203, 166, 247, 0.24);
 @define-color slick_border rgba(205, 214, 244, 0.18);
 @define-color slick_border_strong rgba(203, 166, 247, 0.50);
-@define-color slick_highlight rgba(205, 214, 244, 0.16);
+@define-color slick_highlight rgba(205, 214, 244, 0.28);
+@define-color slick_rim_bottom rgba(205, 214, 244, 0.12);
+@define-color slick_rim_side rgba(205, 214, 244, 0.18);
 @define-color slick_fg #cdd6f4;
 @define-color slick_muted #a6adc8;
 @define-color slick_accent #cba6f7;

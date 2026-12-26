@@ -1,43 +1,54 @@
-/* SlickOS Dark Glass Theme */
-@define-color slick_bg rgba(15, 23, 42, 0.90);
-@define-color slick_glass rgba(15, 23, 42, 0.78);
-@define-color slick_surface rgba(255, 255, 255, 0.12);
-@define-color slick_surface_hover rgba(255, 255, 255, 0.22);
-@define-color slick_surface_active rgba(255, 255, 255, 0.24);
-@define-color slick_border rgba(255, 255, 255, 0.22);
-@define-color slick_border_strong rgba(255, 255, 255, 0.42);
-@define-color slick_highlight rgba(255, 255, 255, 0.20);
+/* SlickOS Dark Liquid Glass Theme (iOS 26-inspired) */
+@define-color slick_bg rgba(18, 19, 24, 0.64);
+@define-color slick_glass rgba(24, 26, 34, 0.44);
+@define-color slick_surface rgba(255, 255, 255, 0.11);
+@define-color slick_surface_hover rgba(255, 255, 255, 0.19);
+@define-color slick_surface_active rgba(255, 255, 255, 0.28);
+@define-color slick_border rgba(255, 255, 255, 0.24);
+@define-color slick_border_strong rgba(255, 255, 255, 0.48);
+@define-color slick_highlight rgba(255, 255, 255, 0.52);
+@define-color slick_rim_bottom rgba(255, 255, 255, 0.16);
+@define-color slick_rim_side rgba(255, 255, 255, 0.22);
 @define-color slick_fg #ffffff;
-@define-color slick_muted rgba(255, 255, 255, 0.74);
+@define-color slick_muted rgba(255, 255, 255, 0.72);
 @define-color slick_accent #38bdf8;
-@define-color slick_accent_bg rgba(56, 189, 248, 0.24);
-@define-color slick_accent_border rgba(125, 211, 252, 0.65);
+@define-color slick_accent_bg rgba(255, 255, 255, 0.24);
+@define-color slick_accent_border rgba(255, 255, 255, 0.58);
 @define-color slick_danger #fca5a5;
-@define-color slick_danger_bg rgba(239, 68, 68, 0.18);
-@define-color slick_danger_border rgba(248, 113, 113, 0.55);
+@define-color slick_danger_bg rgba(239, 68, 68, 0.20);
+@define-color slick_danger_border rgba(248, 113, 113, 0.58);
 
 .slick-glass {
     background-color: @slick_glass;
+    background-image: linear-gradient(155deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.02) 48%, rgba(255, 255, 255, 0.06) 100%);
     border: 1px solid @slick_border;
-    border-radius: 22px;
+    border-radius: 24px;
     color: @slick_fg;
     font-family: "DejaVu Sans", sans-serif;
-    box-shadow: inset 0 1px 0 @slick_highlight;
+    box-shadow:
+        inset 0 1px 0 @slick_highlight,
+        inset 0 -1px 0 @slick_rim_bottom,
+        inset 1px 0 0 @slick_rim_side;
 }
 
 .slick-pill {
     background-color: @slick_glass;
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.03) 100%);
     border: 1px solid @slick_border;
     border-radius: 999px;
     color: @slick_fg;
     font-family: "DejaVu Sans", sans-serif;
-    box-shadow: inset 0 1px 0 @slick_highlight;
+    box-shadow:
+        inset 0 1px 0 @slick_highlight,
+        inset 0 -1px 0 @slick_rim_bottom;
 }
 
 .slick-btn {
     background-color: @slick_surface;
-    background-image: none;
-    box-shadow: inset 0 1px 0 @slick_highlight;
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.10) 0%, rgba(255, 255, 255, 0.0) 100%);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.36),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.10);
     border: 1px solid @slick_border;
     border-radius: 999px;
     color: @slick_fg;
