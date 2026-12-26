@@ -1,9 +1,9 @@
 /* SlickOS Dark Liquid Glass Theme (iOS 26-inspired) */
-@define-color slick_bg rgba(18, 19, 24, 0.64);
-@define-color slick_glass rgba(24, 26, 34, 0.44);
-@define-color slick_surface rgba(255, 255, 255, 0.11);
-@define-color slick_surface_hover rgba(255, 255, 255, 0.19);
-@define-color slick_surface_active rgba(255, 255, 255, 0.28);
+@define-color slick_bg rgba(18, 19, 24, 0.70);
+@define-color slick_glass rgba(20, 22, 30, 0.56);
+@define-color slick_surface rgba(255, 255, 255, 0.10);
+@define-color slick_surface_hover rgba(255, 255, 255, 0.18);
+@define-color slick_surface_active rgba(255, 255, 255, 0.18);
 @define-color slick_border rgba(255, 255, 255, 0.24);
 @define-color slick_border_strong rgba(255, 255, 255, 0.48);
 @define-color slick_highlight rgba(255, 255, 255, 0.52);
